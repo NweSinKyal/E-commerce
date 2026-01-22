@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBites | Healthy Food Delivery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="food.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    <style>
+        /* Soft color palette */
+      :root {
+    --primary: #E6A57E;          /* Terracotta */
+    --secondary: #8FB9AA;        /* Sage Green */
+    --accent: #F4D6B7;           /* Sand */
+    --background: #FDFAF6;       /* Warm White */
+    --text: #5C534E;             /* Warm Gray */
+    --success: #8AB8A8;          /* Muted Sage */
+    --light-green: #E3F0EB;      /* Pale Sage */
+    --light-blue: #E8F0F7;       /* Pale Blue */
+    --light-pink: #FFEBE7;       /* Pale Terracotta */
+    --light-yellow: #FFF8F0;     /* Warm Cream */
+}
+    </style>
+</head>
+<body class="font-['Nunito']" style="background-color: var(--background); color: var(--text);">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 shadow-sm" style="background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--primary), var(--accent));">
+                        <i class="fas fa-leaf text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold" style="color: var(--primary);">Fresh</span>
+                        <span class="text-2xl font-bold" style="color: var(--secondary);">Bites</span>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link font-medium hover:text-orange-400 transition-colors duration-300" style="color: var(--text);">Home</a>
+                    <a href="#menu" class="nav-link font-medium hover:text-orange-400 transition-colors duration-300" style="color: var(--text);">Menu</a>
+                    <a href="#categories" class="nav-link font-medium hover:text-orange-400 transition-colors duration-300" style="color: var(--text);">Categories</a>
+                    <a href="#deals" class="nav-link font-medium hover:text-orange-400 transition-colors duration-300" style="color: var(--text);">Deals</a>
+                    <a href="#about" class="nav-link font-medium hover:text-orange-400 transition-colors duration-300" style="color: var(--text);">About</a>
+                </nav>
+
+                <!-- Cart & User -->
+                <div class="flex items-center space-x-8">
+                    <!-- Search Bar -->
+                    <div class="hidden md:block relative">
+                        <input type="text" placeholder="Search food..." 
+                               class="pl-30 pr-3 py-2 rounded-full border focus:outline-none focus:ring-2 focus:ring-orange-300 ml-3" 
+                               style="background-color: var(--light-blue); border-color: var(--secondary);">
+                        <i class="fas fa-search absolute left-3 top-3 mr-60" style="color: var(--secondary);"></i>
+                    </div>
+                
+                    
+                    <!-- Cart Icon -->
+                    <div class="relative">
+                        <button id="cart-toggle" class="relative">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background-color: var(--light-pink);">
+                                <i class="fas fa-shopping-basket text-xl" style="color: var(--primary);"></i>
+                            </div>
+                            <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold shadow-lg">0</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden">
+                        <i class="fas fa-bars text-2xl" style="color: var(--primary);"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden shadow-lg" style="background-color: rgba(255, 255, 255, 0.98);">
+            <div class="flex flex-col p-6 space-y-4">
+                <a href="#home" class="mobile-nav-link py-3 px-4 rounded-xl hover:shadow-md transition-all duration-300" style="background-color: var(--light-blue);">Home</a>
+                <a href="#menu" class="mobile-nav-link py-3 px-4 rounded-xl hover:shadow-md transition-all duration-300" style="background-color: var(--light-green);">Menu</a>
+                <a href="#categories" class="mobile-nav-link py-3 px-4 rounded-xl hover:shadow-md transition-all duration-300" style="background-color: var(--light-yellow);">Categories</a>
+                <a href="#deals" class="mobile-nav-link py-3 px-4 rounded-xl hover:shadow-md transition-all duration-300" style="background-color: var(--light-pink);">Deals</a>
+                <a href="#about" class="mobile-nav-link py-3 px-4 rounded-xl hover:shadow-md transition-all duration-300" style="background-color: var(--light-blue);">About</a>
+                <div class="pt-4 border-t">
+                    <div class="relative">
+                        <input type="text" placeholder="Search food..." 
+                               class="w-full pl-10 pr-4 py-3 rounded-xl border focus:outline-none" 
+                               style="background-color: var(--light-blue); border-color: var(--secondary);">
+                        <i class="fas fa-search absolute left-3 top-4" style="color: var(--secondary);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+            <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full opacity-20" style="background-color: var(--secondary);"></div>
+            <div class="absolute top-1/3 -right-20 w-80 h-80 rounded-full opacity-20" style="background-color: var(--primary);"></div>
+            <div class="absolute bottom-20 left-1/4 w-40 h-40 rounded-full opacity-15" style="background-color: var(--accent);"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="inline-flex items-center space-x-2 mb-6 px-4 py-2 rounded-full" style="background-color: var(--light-green);">
+                        <i class="fas fa-seedling" style="color: var(--success);"></i>
+                        <span class="font-semibold" style="color: var(--success);">100% Organic Ingredients</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Healthy Food, 
+                        <br>
+                        <span class="relative">
+                            <span class="relative z-10" style="color: var(--primary);">Happy</span>
+                            <span class="absolute bottom-0 left-0 w-full h-4" style="background-color: var(--accent); z-index: 1; opacity: 0.5;"></span>
+                        </span>
+                        <span style="color: var(--secondary);"> You</span>
+                    </h1>
+                    <p class="text-xl mb-8 opacity-90 max-w-xl">
+                        Discover delicious, nutritious meals crafted with love. 
+                        Fresh ingredients, amazing flavors, delivered to your door.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToMenu()" 
+                                class="px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-lg"
+                                style="background: linear-gradient(135deg, var(--primary), #FF7A5C); color: white;">
+                            <i class="fas fa-bolt mr-2"></i>Order Now
+                        </button>
+                        <button onclick="scrollToCategories()" 
+                                class="px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-105 border-2"
+                                style="border-color: var(--secondary); color: var(--secondary);">
+                            <i class="fas fa-utensils mr-2"></i>Explore Menu
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex flex-wrap gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold" style="color: var(--primary);">500+</div>
+                            <div class="text-gray-600">Menu Items</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold" style="color: var(--secondary);">4.9★</div>
+                            <div class="text-gray-600">Customer Rating</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold" style="color: var(--success);">25min</div>
+                            <div class="text-gray-600">Avg Delivery</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Healthy Food Bowl" 
+                             class="rounded-3xl shadow-2xl w-full max-w-lg transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 rounded-2xl shadow-xl" style="background-color: var(--light-blue);"></div>
+                        <div class="absolute -top-6 -right-6 w-24 h-24 rounded-2xl shadow-xl" style="background-color: var(--light-pink);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Categories -->
+    <section id="categories" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--primary);">Food Categories</h2>
+                <p class="text-lg opacity-80 max-w-2xl mx-auto">Browse through our diverse collection of delicious food categories</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-12">
+                <!-- Category Cards -->
+                <button class="category-card active p-4 rounded-xl transition-all duration-300 transform hover:scale-105" data-category="all">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center" style="background-color: var(--light-blue);">
+                        <i class="fas fa-star text-2xl" style="color: var(--secondary);"></i>
+                    </div>
+                    <span class="font-semibold">All Items</span>
+                </button>
+                
+                <button class="category-card p-4 rounded-xl transition-all duration-300 transform hover:scale-105" data-category="breakfast">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center" style="background-color: var(--light-yellow);">
+                        <i class="fas fa-egg text-2xl" style="color: #FFB347;"></i>
+                    </div>
+                    <span class="font-semibold">Breakfast</span>
+                </button>
+                
+                <button class="category-card p-4 rounded-xl transition-all duration-300 transform hover:scale-105" data-category="lunch">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center" style="background-color: var(--light-green);">
+                        <i class="fas fa-hamburger text-2xl" style="color: var(--success);"></i>
+                    </div>
+                    <span class="font-semibold">Lunch</span>
+                </button>
+                
+                <button class="category-card p-4 rounded-xl transition-all duration-300 transform hover:scale-105" data-category="dinner">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center" style="background-color: var(--light-pink);">
+                        <i class="fas fa-utensils text-2xl" style="color: #FF6B6B;"></i>
+                    </div>
+                    <span class="font-semibold">Dinner</span>
+                </button>
+                
+                <button class="category-card p-4 rounded-xl transition-all duration-300 transform hover:scale-105" data-category="dessert">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center" style="background-color: #FFE8FF;">
+                        <i class="fas fa-ice-cream text-2xl" style="color: #D46FD4;"></i>
+                    </div>
+                    <span class="font-semibold">Desserts</span>
+                </button>
+                
+                <button class="category-card p-4 rounded-xl transition-all duration-300 transform hover:scale-105" data-category="drinks">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center" style="background-color: #E6F7FF;">
+                        <i class="fas fa-cocktail text-2xl" style="color: #4DB8FF;"></i>
+                    </div>
+                    <span class="font-semibold">Drinks</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--primary);">Our Delicious Menu</h2>
+                <p class="text-lg opacity-80 max-w-2xl mx-auto">Freshly prepared meals with the finest ingredients</p>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="products-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button id="load-more" class="px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 border-2"
+                        style="border-color: var(--secondary); color: var(--secondary);">
+                    <i class="fas fa-plus mr-2"></i>Load More Items
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Deals -->
+    <section id="deals" class="py-16" style="background-color: var(--light-blue);">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--secondary);">Today's Special Deals</h2>
+                <p class="text-lg opacity-80 max-w-2xl mx-auto">Limited time offers you don't want to miss</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Deal 1 -->
+                <div class="deal-card p-6 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105"
+                     style="background: linear-gradient(135deg, #FFD3B6, #FFB996);">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background-color: var(--primary);">50% OFF</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm opacity-75">Expires in</div>
+                            <div class="font-bold text-lg" style="color: var(--primary);">12:45:22</div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Family Combo Pack</h3>
+                    <p class="text-gray-700 mb-4">2 Pizzas + 1 Garlic Bread + 4 Drinks</p>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-2xl font-bold" style="color: var(--primary);">$24.99</span>
+                            <span class="line-through text-gray-500 ml-2">$49.99</span>
+                        </div>
+                        <button class="add-to-cart-deal px-4 py-2 rounded-lg text-white font-semibold transition-all duration-300 hover:shadow-lg"
+                                style="background-color: var(--primary);" data-deal-id="deal1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Deal 2 -->
+                <div class="deal-card p-6 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105"
+                     style="background: linear-gradient(135deg, #A6D0DD, #8BC5D6);">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background-color: var(--secondary);">30% OFF</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm opacity-75">Expires in</div>
+                            <div class="font-bold text-lg" style="color: var(--secondary);">06:30:15</div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Healthy Bowl Combo</h3>
+                    <p class="text-gray-700 mb-4">2 Buddha Bowls + 2 Fresh Juices</p>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-2xl font-bold" style="color: var(--secondary);">$18.99</span>
+                            <span class="line-through text-gray-500 ml-2">$27.99</span>
+                        </div>
+                        <button class="add-to-cart-deal px-4 py-2 rounded-lg text-white font-semibold transition-all duration-300 hover:shadow-lg"
+                                style="background-color: var(--secondary);" data-deal-id="deal2">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Deal 3 -->
+                <div class="deal-card p-6 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105"
+                     style="background: linear-gradient(135deg, #D4F1DE, #B8E6C9);">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background-color: var(--success);">BUY 1 GET 1</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm opacity-75">Today Only</div>
+                            <div class="font-bold text-lg" style="color: var(--success);">⭐ Special</div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Dessert Duo</h3>
+                    <p class="text-gray-700 mb-4">Buy any dessert, get one free</p>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-2xl font-bold" style="color: var(--success);">From $6.99</span>
+                        </div>
+                        <button class="add-to-cart-deal px-4 py-2 rounded-lg text-white font-semibold transition-all duration-300 hover:shadow-lg"
+                                style="background-color: var(--success);" data-deal-id="deal3">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50" 
+         style="background-color: var(--background);">
+        <div class="h-full flex flex-col">
+            <!-- Cart Header -->
+            <div class="p-6 border-b" style="border-color: var(--accent);">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold" style="color: var(--primary);">
+                        <i class="fas fa-shopping-basket mr-2"></i>Your Cart
+                    </h3>
+                    <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <p id="cart-empty-message" class="text-gray-500 mt-2">Your cart is empty. Add some delicious items!</p>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="border-t p-6" style="border-color: var(--accent); background-color: rgba(255, 255, 255, 0.8);">
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Subtotal</span>
+                        <span id="cart-subtotal" class="font-semibold" style="color: var(--primary);">$0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Delivery</span>
+                        <span id="delivery-fee" class="font-semibold">$2.99</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-bold pt-4 border-t" style="border-color: var(--accent);">
+                        <span>Total</span>
+                        <span id="cart-total" style="color: var(--primary);">$2.99</span>
+                    </div>
+                    
+                    <!-- Checkout Button -->
+                    <button id="checkout-btn" 
+                            class="w-full py-3 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 shadow-lg"
+                            style="background: linear-gradient(135deg, var(--primary), #FF7A5C); color: white;"
+                            disabled>
+                        <i class="fas fa-lock mr-2"></i>Proceed to Checkout
+                    </button>
+                    
+                    <!-- Continue Shopping -->
+                    <button id="continue-shopping" 
+                            class="w-full py-2 text-center transition-all duration-300 hover:opacity-80"
+                            style="color: var(--secondary);">
+                        <i class="fas fa-arrow-left mr-2"></i>Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 mt-16" style="background-color: rgba(166, 208, 221, 0.1);">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--primary), var(--accent));">
+                            <i class="fas fa-leaf text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold" style="color: var(--primary);">Fresh</div>
+                            <div class="text-2xl font-bold" style="color: var(--secondary);">Bites</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        Bringing you fresh, healthy, and delicious meals since 2020. 
+                        Your health is our priority.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background-color: var(--light-blue);">
+                            <i class="fab fa-facebook-f" style="color: var(--secondary);"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background-color: var(--light-pink);">
+                            <i class="fab fa-instagram" style="color: #FF6B6B;"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background-color: var(--light-yellow);">
+                            <i class="fab fa-twitter" style="color: #FFB347;"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6" style="color: var(--primary);">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-600 hover:text-orange-400 transition-colors duration-300">Home</a></li>
+                        <li><a href="#menu" class="text-gray-600 hover:text-orange-400 transition-colors duration-300">Menu</a></li>
+                        <li><a href="#categories" class="text-gray-600 hover:text-orange-400 transition-colors duration-300">Categories</a></li>
+                        <li><a href="#deals" class="text-gray-600 hover:text-orange-400 transition-colors duration-300">Special Deals</a></li>
+                        <li><a href="#about" class="text-gray-600 hover:text-orange-400 transition-colors duration-300">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6" style="color: var(--primary);">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3" style="color: var(--secondary);"></i>
+                            <span class="text-gray-600">Main Road Pyay</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3" style="color: var(--secondary);"></i>
+                            <span class="text-gray-600">(123) 456-7890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3" style="color: var(--secondary);"></i>
+                            <span class="text-gray-600">Hsuhsusan12@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6" style="color: var(--primary);">Newsletter</h4>
+                    <p class="text-gray-600 mb-4">Subscribe for exclusive deals and updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" 
+                               class="flex-1 px-4 py-2 rounded-l-lg border focus:outline-none" 
+                               style="border-color: var(--secondary);">
+                        <button class="px-4 py-2 rounded-r-lg text-white font-semibold transition-all duration-300 hover:opacity-90"
+                                style="background-color: var(--primary);">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="food.js"></script>
+</body>
+</html>
